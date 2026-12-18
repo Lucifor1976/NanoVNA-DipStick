@@ -582,7 +582,7 @@ static void getTouchPoint(uint16_t x, uint16_t y, const char *name, int16_t *dat
   lcd_set_colors(LCD_FG_COLOR, LCD_BG_COLOR);
   lcd_clear_screen();
   lcd_blitBitmap(x, y, TOUCH_MARK_W, TOUCH_MARK_H, (const uint8_t*)touch_bitmap);
-  lcd_printf((LCD_WIDTH-FONT_STR_WIDTH(18))/2, (LCD_HEIGHT-FONT_GET_HEIGHT)/2, "TOUCH %s *", name);
+  lcd_printf((LCD_WIDTH-FONT_STR_WIDTH(18))/2, (LCD_HEIGHT-FONT_GET_HEIGHT)/2, "%s * ANTIPPEN", name);
   // Wait release, and fill data
   touch_wait_release();
   data[0] = last_touch_x;
@@ -599,8 +599,8 @@ void ui_touch_cal_exec(void) {
   if (VNA_MODE(VNA_MODE_FLIP_DISPLAY)) {p1 = 2, p2 = 0;}
 #endif
   UI_LANDSCAPE(true);
-  getTouchPoint(x1, y1, "UPPER LEFT", &config._touch_cal[p1]);
-  getTouchPoint(x2, y2, "LOWER RIGHT", &config._touch_cal[p2]);
+  getTouchPoint(x1, y1, "OBEN LINKS", &config._touch_cal[p1]);
+  getTouchPoint(x2, y2, "UNTEN RECHTS", &config._touch_cal[p2]);
   UI_LANDSCAPE(false);
 }
 
@@ -633,7 +633,7 @@ void ui_touch_draw_test(void) {
   UI_LANDSCAPE(true);
   lcd_set_colors(LCD_FG_COLOR, LCD_BG_COLOR);
   lcd_clear_screen();
-  lcd_drawstring(OFFSETX, LCD_HEIGHT - FONT_GET_HEIGHT, "TOUCH TEST: DRAG PANEL, PRESS BUTTON TO FINISH");
+  lcd_drawstring(OFFSETX, LCD_HEIGHT - FONT_GET_HEIGHT, "TOUCHTEST: WISCHEN, TASTE ZUM BEENDEN");
 
   while (1) {
     if (btn_check() & EVT_BUTTON_SINGLE_CLICK) break;
@@ -753,8 +753,8 @@ void ui_enter_dfu(void) {
   // leave a last message 
   UI_LANDSCAPE(true);
   lcd_clear_screen();
-  lcd_drawstring(x, y, "DFU: Device Firmware Update Mode\n"
-                       "To exit DFU mode, please reset device yourself.");
+  lcd_drawstring(x, y, "DFU: Firmwareupdate\n"
+                       "Zum Beenden das Geraet neu starten.");
   boardDFUEnter();
 }
 #endif
